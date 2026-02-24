@@ -1,18 +1,21 @@
 import tkinter as tk
 
-def saluta():
-    print("Ciao!")
+def mostra_testo():
+    testo_inserito = input_testo.get()
+    etichetta.config(text = testo_inserito)
 
-def bossetti():
-    print("è INNOCENTE!!")
+
 
 root = tk.Tk()
-root.title("Pulsante")
+root.title("Input Tkinter")
 
-bottone = tk.Button(root, text="Saluta", command=saluta)
-bottone.pack()
+etichetta = tk.Label(root, text = "Scrivi qualcosa e premi il pulsante")
+etichetta.pack(padx=20, pady=10)
 
-bottone2= tk.Button(root, text="Ma quindi Bossetti...", command=bossetti)
-bottone2.pack()
+input_testo = tk.Entry(root)
+input_testo.pack(padx=20, pady=5)
+
+bottone = tk.Button(root, text="Mostra testo", command=mostra_testo)
+bottone.pack(padx=20, pady=10)
 
 root.mainloop()
